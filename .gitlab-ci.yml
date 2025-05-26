@@ -3,6 +3,7 @@ image: eclipse-temurin:22-alpine  # Java 22 base image for Gradle builds
 before_script:
   - GRADLE_USER_HOME="$(pwd)/.gradle"  # Use local folder for Gradle cache
   - export GRADLE_USER_HOME
+  - chmod +x ./gradlew
 stages:
   - build
   - test
@@ -29,6 +30,7 @@ test:
     POSTGRES_PASSWORD: 'Student_1234'
     CI_DB_HOST_PORT: 'postgres:5432'
   script:
+    - chmod +x ./gradlew
     - ./gradlew check --stacktrace  # Run tests and stracktrace gives detailed error info if any
   artifacts:
     when: always

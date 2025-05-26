@@ -1,0 +1,51 @@
+
+GET http://localhost:8081/api/movies-info/2004
+###
+
+GET http://localhost:8081/api/movies-info
+####
+DELETE http://localhost:8081/api/movies-info/2000
+####
+GET http://localhost:8081/api/actors-info/search?search=c
+
+####
+
+POST http://localhost:8081/api/movies-info
+Accept: application/json
+Content-Type: application/json
+
+{
+  "duration": 200,
+  "budget": 1.65E8,
+  "title": "THE LIFE",
+  "releaseDate": "2026-10-22",
+  "genre": "DRAMA",
+  "director": {
+    "name": "Abdul Momin",
+    "birthDate": "2003-01-01",
+    "numberOfAwards": 5
+  }
+}
+###
+
+GET http://localhost:8081/api/movies-info/2003
+
+###
+# @no-redirect
+# @no-cookie-jar
+PATCH http://localhost:8081/api/movies-info/2000
+Content-Type: application/json
+Cookie: JSESSIONID=56EA32564813451DCA1572DE7456746F
+X-CSRF-TOKEN: ICxko1Cd8HGmrfD5cv5LrofbeKwlKpZa-_Fwlb70BG7MFHbKGU1SwWKsx0eLnpSYF9N_zeLtVc0WHKR3zsRGptuRM1qoLEHy
+
+{
+  "budget": 120000000000,
+  "releaseDate": "1900-01-01" ,
+  "numberOfAwards": 21
+}
+
+
+###
+GET localhost:8081/api/actors-info/2001
+###
+GET localhost:8081/api/actors-info

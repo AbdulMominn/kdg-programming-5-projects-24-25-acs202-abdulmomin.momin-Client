@@ -1,0 +1,31 @@
+GET http://www.google.com
+
+###
+
+# @no-cookie-jar
+# @no-redirect
+GET http://localhost:8081/movies
+Accept: text/html
+Cookie: JSESSIONID=737EC7769646F76B0887A1CC44FA1B88
+
+###
+
+GET http://localhost:8081/actors
+Accept: text/html
+
+
+###
+# @no-cookie-jar
+# @no-redirect
+GET http://localhost:8081/login
+Accept: text/html
+
+###
+
+# @no-cookie-jar
+# @no-redirect
+POST http://localhost:8081/login
+Content-Type: application/x-www-form-urlencoded
+Cookie: JSESSIONID=DB0A9682AED59A962643E2ECFFD994E4
+
+username=user@example.com&password=123&_csrf=ICxko1Cd8HGmrfD5cv5LrofbeKwlKpZa-_Fwlb70BG7MFHbKGU1SwWKsx0eLnpSYF9N_zeLtVc0WHKR3zsRGptuRM1qoLEHy

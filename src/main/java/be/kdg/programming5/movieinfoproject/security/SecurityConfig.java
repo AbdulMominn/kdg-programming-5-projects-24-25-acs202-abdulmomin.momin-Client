@@ -1,0 +1,61 @@
+package be.kdg.programming5.movieinfoproject.security;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.authentication.InsufficientAuthenticationException;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+
+import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher;
+import static org.springframework.security.web.util.matcher.RegexRequestMatcher.regexMatcher;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+    @Bean
+    SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
+
+        return httpSecurity
+                .authorizeHttpRequests(http ->
+                        http.requestMatchers("/").permitAll()
+                                .requestMatchers("/css/**", "/webjars/**", "/js/**" , "/signup" ).permitAll()
+                                .requestMatchers(
+                                        regexMatcher("/(movies-info|movies-info\\?id=\\d+)"),
+                                        antMatcher("/actor/new"),
+                                        antMatcher("/actors"),
+                                        antMatcher("/movie/new"),
+                                        antMatcher("/movies")
+                                ).permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/movies-info").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/movies-info/*").permitAll()
+                                .requestMatchers(HttpMethod.GET, "/api/actors-info").permitAll()
+                                .anyRequest().authenticated())
+
+                .formLogin(login -> login.loginPage("/login").permitAll()
+                        .defaultSuccessUrl("/movies", true))
+                .exceptionHandling(handling -> handling.authenticationEntryPoint(
+                        (request, response, authException) -> {
+                            if (request.getRequestURI().startsWith("/api")) {
+                                if (authException instanceof InsufficientAuthenticationException) {
+                                    response.setStatus(HttpStatus.UNAUTHORIZED.value());
+                                } else {
+                                    response.setStatus(HttpStatus.FORBIDDEN.value());
+                                }
+                            } else {
+                                response.sendRedirect("/login");
+                            }
+                        }))
+                .build();
+    }
+
+    @Bean
+    BCryptPasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+
+}

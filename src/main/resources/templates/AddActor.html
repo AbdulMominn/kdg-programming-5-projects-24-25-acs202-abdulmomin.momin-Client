@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:https="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Add Actor</title>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
+    <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+    <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <script src="/js/index.js"></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}"></header>
+
+
+<main>
+
+    <div class="main_div  d-flex justify-content-center align-items-center">
+
+        <div class="content_mainContainer w-100">
+
+            <h5>MovieInfo</h5>
+            <h1><a href="#myForm" data-bs-toggle="collapse" data-bs-target="#myForm" aria-expanded="false" aria-controls="myForm" class="text-white" >Add An Actor</a></h1>
+            <p>This page will let you add a new movie Actor<br> or an existing movie actor</p>
+
+
+        </div>
+
+
+        <div id="myForm" class="collapse">
+            <div class="card card-body1 position-relative p-5">
+
+                <form th:object="${actor}"  method="post"  class="ActorForm" novalidate>
+
+                    <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+                        <p class="text-black">The Form Contained Errors</p>
+                    </div>
+
+                <div class="input-group mb-3">
+                    <label for="name" class="input-group-text border border-3 border-primary">Name:</label>
+                    <input type="text" class="form-control"  id="name" th:field="*{name}" required>
+                    <div class="valid-feedback">Looks Good!</div>
+                    <div class="invalid-feedback">Please provide a valid name.</div>
+                </div>
+
+                <div class="input-group mb-3">
+                    <label for="birthdate"  class="input-group-text border border-3 border-primary">Birthdate:</label>
+                    <input type="date" class="text-black"  id="birthdate" th:field="*{birthdate}" required>
+                    <p class="valid-feedback" >Looks Good!</p>
+                    <p class="invalid-feedback">Please Enter Correct BirthDate</p>
+                </div>
+
+                <div class="input-group mb-3">
+                    <label for="nationality" class="input-group-text border border-3 border-primary">Nationality:</label>
+                    <input type="text" class="text-black" id="nationality" th:field="*{nationality}" required>
+                    <p class="valid-feedback">Looks Good</p>
+                    <p class="invalid-feedback">Please Enter Nationality</p>
+                </div>
+
+                    <div class="input-group mb-3">
+                        <label for="inputState" class="input-group-text border border-3 border-primary">Select Movie</label>
+                        <select id="inputState" th:field="*{movieId}" class="form-select text-black" required>
+                            <th:block th:each="movie : ${movies}">
+                                <option class="text-black" th:value="${movie.movieId}" th:text="${movie.title}"></option>
+                            </th:block>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <strong>If your Movie is not here add it first on <code>AddMovies</code>Page then come back.</strong>
+                    </div>
+
+
+                    <button type="submit" class="btn btn-outline-light">Add</button>
+                    <button type="button" class="btn btn-secondary"  data-bs-toggle="collapse" data-bs-target="#myForm">Close</button>
+            </form>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:https="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Add Actor</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" >
+  <script defer th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}"></script>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap-icons/font/bootstrap-icons.css} "/>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton+SC&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="/js/index.js"></script>
+  <script src="/js/movie.js" ></script>
+</head>
+<body>
+
+<header th:replace="~{fragments/navbar :: navbar}"></header>
+
+
+<main>
+
+  <div class="main_div  d-flex justify-content-center align-items-center position-relative ">
+
+    <div class="content_mainContainer w-100">
+
+      <h5>MovieInfo</h5>
+      <h1><a href="#myForm" data-bs-toggle="collapse" data-bs-target="#myForm" aria-expanded="false" aria-controls="myForm" class="text-white" >Add A Movie</a></h1>
+      <p>This page will let you add a new Movie and it's director<br> or an existing Movie with It's director</p>
+
+    </div>
+
+    <div id="myForm" class="collapse w-50 ">
+      <div class="card card-body1 position-relative p-5">
+
+<!--        BEFORE WEEK 6 WITHOUT VIEW-MODEL-->
+
+<!--        <form th:action="@{/movie/new}"  method="post" class="MovieForm" novalidate>-->
+
+<!--          <div class="input-group mb-3 ">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="title">Title</label>-->
+<!--            <input type="text" class="form-control" id="title" name="title" required>-->
+<!--            <p class="valid-feedback">Looks Good</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="genre">Genre</label>-->
+<!--            <select id="genre" name="genre" class="form-control" required>-->
+<!--                <th:block th:each="genre : ${genre}">-->
+<!--                  <option th:class="text-black" th:value="${genre}" th:text="${genre}"></option>-->
+<!--                </th:block>-->
+<!--              </select>-->
+<!--            <p class="invalid-feedback">Please Select a Genre</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3 ">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="duration">Duration</label>-->
+<!--            <input type="number" class="form-control" id="duration" name="duration" placeholder="Enter Minutes" required>-->
+<!--            <p class="invalid-feedback">Please Enter Duration in minutes.</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="budget">Budget</label>-->
+<!--            <input type="number" class="form-control" id="budget" name="budget" min="0" placeholder="Enter amount in Euros" required>-->
+<!--            <p class="valid-feedback">Looks good!</p>-->
+<!--            <p class="invalid-feedback">Please Enter a Correct Budget</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="releaseDate">Release Date</label>-->
+<!--            <input type="date" class="form-control" id="releaseDate" name="releaseDate" required>-->
+<!--            <p class="invalid-feedback">Please Select a Date</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="directorName">Director's Name</label>-->
+<!--            <input type="text" class="form-control" id="directorName" name="directorName" required>-->
+<!--            <p class="valid-feedback">Name looks Good!</p>-->
+<!--            <p class="invalid-feedback">Please Enter the name of the Director</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="directorBirthdate">Director's BirthDate</label>-->
+<!--            <input type="date" class="form-control" id="directorBirthdate" name="directorDob" required>-->
+<!--            <p class="invalid-feedback">Please Enter Director's Birthdate</p>-->
+<!--          </div>-->
+
+<!--          <div class="input-group mb-3">-->
+<!--            <label class="input-group-text border border-3 border-primary" for="directorNumberOfAwards">Director's Awards</label>-->
+<!--            <input type="number" class="form-control" id="directorNumberOfAwards" name="directorAwards" placeholder="Awards Won (in numbers)" required>-->
+<!--            <p class="invalid-feedback">Please Enter Number of Awards.</p>-->
+<!--          </div>-->
+
+
+
+
+
+<!--          <button type="submit" class="btn btn-outline-light">Add Movie</button>-->
+<!--          <button type="button" class="btn btn-secondary"  data-bs-toggle="collapse" data-bs-target="#myForm">Close</button>-->
+<!--        </form>-->
+
+        <form th:object="${movie}" method="post" class="MovieForm" novalidate>
+
+          <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
+            <p class="text-black">The Form Contained Errors</p>
+          </div>
+
+          <div class="input-group mb-3 ">
+            <label class="input-group-text border border-3 border-primary" for="title">Title</label>
+            <input type="text" class="form-control" id="title" th:field="*{title}" required>
+            <p class="valid-feedback">Looks Good</p>
+          </div>
+
+          <div class="input-group mb-3">
+            <label class="input-group-text border border-3 border-primary" for="genre">Genre</label>
+            <input type="text" id="genre" class="form-control" th:field="*{genre}" required>
+          </div>
+
+          <div class="input-group mb-3 ">
+            <label class="input-group-text border border-3 border-primary" for="duration">Duration</label>
+            <input type="number" class="form-control" id="duration" th:field="*{duration}" placeholder="Enter Minutes" required>
+            <p class="invalid-feedback">Please Enter Duration in minutes.</p>
+          </div>
+
+          <div class="input-group mb-3">
+            <label class="input-group-text border border-3 border-primary" for="budget">Budget</label>
+            <input type="number" class="form-control" id="budget" th:field="*{budget}" placeholder="Enter amount in Euros" required>
+            <p class="valid-feedback">Looks good!</p>
+            <p class="invalid-feedback">Please Enter a Correct Budget</p>
+          </div>
+
+          <div class="input-group mb-3">
+            <label class="input-group-text border border-3 border-primary" for="releaseDate">Release Date</label>
+            <input type="date" class="form-control" id="releaseDate" th:field="*{releaseDate}" required>
+            <p class="invalid-feedback">Please Select a Date</p>
+          </div>
+
+          <div class="input-group mb-3">
+            <label class="input-group-text border border-3 border-primary" for="directorName">Director's Name</label>
+            <input type="text" class="form-control" id="directorName" th:field="*{director.name}" required>
+            <p class="valid-feedback">Name looks Good!</p>
+            <p class="invalid-feedback">Please Enter the name of the Director</p>
+          </div>
+
+          <div class="input-group mb-3">
+            <label class="input-group-text border border-3 border-primary" for="directorBirthdate">Director's BirthDate</label>
+            <input type="date" class="form-control" id="directorBirthdate" th:field="*{director.birthDate}" required>
+            <p class="invalid-feedback">Please Enter Director's Birthdate</p>
+          </div>
+
+          <div class="input-group mb-3">
+            <label class="input-group-text border border-3 border-primary" for="directorNumberOfAwards">Director's Awards</label>
+            <input type="number" class="form-control" id="directorNumberOfAwards" th:field="*{director.numberOfAwards}" min="0" placeholder="Awards Won (in numbers)" required>
+            <p class="invalid-feedback">Please Enter Number of Awards (Positive value).</p>
+          </div>
+
+
+          <button type="submit" class="btn btn-outline-light">Add Movie</button>
+          <button type="button" class="btn btn-secondary"  data-bs-toggle="collapse" data-bs-target="#myForm">Close</button>
+        </form>
+
+
+      </div>
+    </div>
+
+
+  </div>
+
+</main>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+
+</body>
+</html>

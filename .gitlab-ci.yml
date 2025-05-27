@@ -1,4 +1,4 @@
-image: eclipse-temurin:17-alpine  # Java 22 base image for Gradle builds
+image: eclipse-temurin:17-alpine  # Java 17 base image for Gradle builds
 
 before_script:
   - GRADLE_USER_HOME="$(pwd)/.gradle"  # Use local folder for Gradle cache

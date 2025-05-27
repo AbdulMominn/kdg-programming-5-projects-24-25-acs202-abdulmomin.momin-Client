@@ -1,4 +1,5 @@
 import {header, token} from "./util/csrf.js";
+import { animate } from 'animejs'
 
 const deleteButtons = document.querySelectorAll('.delete-btn')
 for (const deleteButton of deleteButtons) {
@@ -17,6 +18,16 @@ async function deleteMovie(event) {
             headers: {[header]: token}
         })
     if (response.status === 204) {
-        tableRow.parentNode.removeChild(tableRow)
+        animate(
+            tableRow,
+            {
+                opacity: 0.0,
+                ease: 'linear',
+                duration: 600,
+                onComplete: function() {
+                    tableRow.parentNode.removeChild(tableRow)
+                }
+            }
+        )
     }
 }

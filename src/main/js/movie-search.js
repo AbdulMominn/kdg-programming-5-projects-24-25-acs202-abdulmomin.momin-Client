@@ -1,3 +1,8 @@
+import 'bubbly-bg'
+// eslint-disable-next-line no-undef
+bubbly()
+
+
 const searchResultsSection = document.getElementById('searchResultsSection')
 const searchTermInput = document.getElementById('searchTerm')
 const tableBody = document.getElementsByTagName('tbody')[0]

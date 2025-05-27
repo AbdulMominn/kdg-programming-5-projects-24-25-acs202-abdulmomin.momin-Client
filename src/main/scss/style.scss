@@ -1,3 +1,8 @@
+@use "variables" as *;
+@import "bootstrap/scss/bootstrap";
+@import "bootstrap-icons/font/bootstrap-icons.css";
+
+
 * {
     margin: 0;
     padding: 0;
@@ -9,7 +14,7 @@ body{
     font-family: "Poppins", sans-serif;
     font-style: normal;
     /*background-image: url('https://m.media-amazon.com/images/M/MV5BYTJjZGI1MmQtNjU0My00Nzc5LWExMGEtNjZhZDIxMThiOGIxXkEyXkFqcGc@._V1_FMjpg_UX2160_.jpg');*/
-    background-image: url('/assets/background.jpg');
+    background-image: url('../assets/background.jpg');
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;

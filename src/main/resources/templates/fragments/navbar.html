@@ -10,10 +10,10 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <div class="mx-auto">
                     <ul class="navbar-nav ">
-                        <li class="nav-item mx-5">
+                        <li class="nav-item mx-5" sec:authorize="hasAnyRole('ROLE_USER', 'ROLE_ADMIN')">
                             <a class="nav-link active text-white" aria-current="page" href="/movie/new">Add Movies</a>
                         </li>
-                        <li class="nav-item mx-5">
+                        <li class="nav-item mx-5" sec:authorize="hasAnyRole('ROLE_USER', 'ROLE_ADMIN')">
                             <a class="nav-link text-white" href="/actor/new">Add Actors</a>
                         </li>
                         <li class="nav-item mx-5 ">

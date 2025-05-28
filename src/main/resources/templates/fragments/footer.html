@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <body>
 <footer class="footer bg-black text-white pt-5 opacity-100 " th:fragment="footer">
     <div class="container">
@@ -12,8 +12,8 @@
             <div class="col-md-4 mb-3">
                 <h4 class="text-uppercase">Quick Links</h4>
                 <ul class="list-unstyled">
-                    <li><a href="/movie/new" class="text-light text-decoration-none">Add Movie</a></li>
-                    <li><a href="/actor/new" class="text-light text-decoration-none">Add Actor</a></li>
+                    <li><a href="/movie/new" class="text-light text-decoration-none" sec:authorize="hasAnyRole('ROLE_USER', 'ROLE_ADMIN')">Add Movie</a></li>
+                    <li><a href="/actor/new" class="text-light text-decoration-none" sec:authorize="hasAnyRole('ROLE_USER', 'ROLE_ADMIN')">Add Actor</a></li>
                     <li><a href="/movies" class="text-light text-decoration-none">Show Movies</a></li>
                     <li><a href="/actors" class="text-light text-decoration-none">Show Actors</a></li>
                 </ul>

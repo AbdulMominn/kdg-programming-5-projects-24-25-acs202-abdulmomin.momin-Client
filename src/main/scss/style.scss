@@ -14,7 +14,7 @@ body{
     font-family: "Poppins", sans-serif;
     font-style: normal;
     /*background-image: url('https://m.media-amazon.com/images/M/MV5BYTJjZGI1MmQtNjU0My00Nzc5LWExMGEtNjZhZDIxMThiOGIxXkEyXkFqcGc@._V1_FMjpg_UX2160_.jpg');*/
-    background-image: url('../assets/background.jpg');
+    background-image: url('../resources/static/images/background.jpg');
     background-size: cover;
     background-position: center top;
     background-repeat: no-repeat;
@@ -242,10 +242,19 @@ main{
 
 
 h1{
-    font-size: 45px;
     font-weight: 700;
 }
 
+
+#searchForm input{
+    border: none;
+    border-radius: 15px;
+}
+
+#searchResultsSection table {
+    border-radius: 15px;
+    overflow: hidden;
+}
 
 .footer {
     background-color: black;

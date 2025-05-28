@@ -47,23 +47,18 @@ public class ActorController {
 
 
     @PostMapping("/actor/new")
-    public String addActor(@Valid @ModelAttribute("actor") ActorViewModel actorViewModel, BindingResult bindingResult, Principal principal) {
+    public String addActor(@Valid @ModelAttribute("actor") ActorViewModel actorViewModel, BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             bindingResult.getAllErrors().forEach(error -> logger.error(error.toString()));
             return "AddActor";
         }
 
+
         int selectedMovie = actorViewModel.getMovieId();
-        System.out.println(selectedMovie+"Selected movie!!");
-        MovieActor movieActor = movieActorService.getMovieBytId(selectedMovie).get(0);
-
-        System.out.println(movieActor + "controller wala");
-
-//        Movie movie = movieService.getMovie(selectedMovie);
-//        System.out.println("Diagonosis"+movie);
+        System.out.println(selectedMovie+" Selected movie!!");
 
 
-        actorService.addActorWithMovie(actorViewModel.getBirthdate(), actorViewModel.getName(), actorViewModel.getNationality());
+        actorService.addActorWithMovie(actorViewModel.getBirthdate(), actorViewModel.getName(), actorViewModel.getNationality(), selectedMovie);
 
         return "redirect:/actors";
     }

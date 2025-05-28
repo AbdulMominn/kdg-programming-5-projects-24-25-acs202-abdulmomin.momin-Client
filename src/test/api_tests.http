@@ -13,6 +13,7 @@ GET http://localhost:8081/api/actors-info/search?search=c
 POST http://localhost:8081/api/movies-info
 Accept: application/json
 Content-Type: application/json
+Cookie: JSESSIONID=BA2E0B21485B714D7D721A29E5491DAB
 
 {
   "duration": 200,

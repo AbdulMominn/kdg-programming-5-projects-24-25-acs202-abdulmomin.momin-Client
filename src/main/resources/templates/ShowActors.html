@@ -24,8 +24,8 @@
 
             <form id="searchForm">
                 <div class="mb-3">
-                    <input type="text" class="form-control" id="searchTerm" aria-describedby="searchHelp">
-                    <label for="searchTerm" id="searchHelp" class="form-text">Start typing to search. (Searches both the .)</label>
+                    <input type="text" class="form-control" id="searchTerm" aria-describedby="searchHelp" placeholder="Type the name of the actor">
+                    <label for="searchTerm" id="searchHelp" class="form-text text-white">Start typing to search</label>
                 </div>
             </form>
 
@@ -33,9 +33,9 @@
 <!--                <button class="btn btn-outline-danger" type="submit">Export Actors</button>-->
 <!--            </form>-->
 
-            <section id="searchResultsSection">
+            <section id="searchResultsSection" style="display:none;">
                 <h2 class="mt-5">Actors Found</h2>
-                <table class="table">
+                <table class="table" >
                     <thead>
                     <tr>
                         <th>Name</th>
@@ -51,7 +51,7 @@
 
 
             <!--Hidden Table-->
-            <div id="ActorTable" class="collapse">
+            <div id="ActorTable" class="collapse" style="max-height: 400px; overflow-y: auto; margin-bottom: 3rem;">
                 <table class="table table-striped table-hover table-dark ">
                     <tr>
                         <th>Name</th>
@@ -104,7 +104,7 @@
 
             <div class="col-lg-6 col-md-6 col-sm-12 d-flex justify-content-center">
                 <div class="card m-5 bg-black" style="width: 18rem;">
-                    <img src="/css/actors.jpg" class="card-img-top" alt="actorLogo" >
+                    <img src="/images/actors.jpg" class="card-img-top" alt="actorLogo" >
                     <div class="card-body">
                         <h3 class="card-title">Actors</h3>
                         <p class="card-text ">These are some Actors you can learn more about. Choose from these options below.</p>

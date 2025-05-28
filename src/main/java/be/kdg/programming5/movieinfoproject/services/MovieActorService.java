@@ -21,9 +21,11 @@ public class MovieActorService {
     }
 
     @Transactional
-    public List<MovieActor> getMovieBytId(int id) {
+    public List<MovieActor> getMovieById(int id) {
         List<MovieActor> movieActors = movieActorRepository.findMovieActorByMovie_MovieId(id);
         System.out.println(movieActors + "SERVICE WALA");
         return movieActors;
     }
+
+
 }

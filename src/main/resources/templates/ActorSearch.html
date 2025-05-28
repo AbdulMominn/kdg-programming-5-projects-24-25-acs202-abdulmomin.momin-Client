@@ -26,8 +26,10 @@
                 <td th:text="${actor.name}"></td>
                 <td th:text="${actor.birthdate}"></td>
                 <td th:text="${actor.nationality}"></td>
-                <td th:each="movie : ${actor.movies.getFirst()}">
-                  <span th:text="${movie.title}"></span>
+                <td>
+                    <span th:each="movieactor, iterStat : ${actor.movieActors}"
+                          th:if="${iterStat.index == 0}"
+                          th:text="${movieactor.movie.title}"></span>
                 </td>
             </tr>
         </table>

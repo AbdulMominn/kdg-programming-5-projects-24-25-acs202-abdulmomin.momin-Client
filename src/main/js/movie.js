@@ -16,7 +16,6 @@ const movieTableVar = document.getElementById("movieBodyTable");
 
 async function addNewMovie() {
     console.log("addNewMovie function called"); // Log to check if it's being triggered
-
     const response = await fetch("/api/movies-info",
         {
             method: "POST",
@@ -39,20 +38,36 @@ async function addNewMovie() {
         });
     if (response.status === 201){
         const createdMovie = await response.json();
-        console.log("Movie Created:", createdMovie); // Log the created movie
-        addMovieToTable({
-            id: createdMovie.id,
-            title: createdMovie.title,
-            genre: createdMovie.genre,
-            duration: createdMovie.duration,
-            releaseDate: createdMovie.releaseDate,
-            budget: createdMovie.budget
-        });
+        console.log("Movie Created:", createdMovie);// Log the created movie
+        if (document.getElementById("movieBodyTable")) {
+            addMovieToTable({
+                id: createdMovie.id,
+                title: createdMovie.title,
+                genre: createdMovie.genre,
+                duration: createdMovie.duration,
+                releaseDate: createdMovie.releaseDate,
+                budget: createdMovie.budget
+            });
+        }
+
+        // Show success message
+        const successAlert = document.getElementById("successAlert");
+        successAlert.style.display = "block";
+        successAlert.classList.add("show");
+
+        setTimeout(() => {
+            successAlert.classList.remove("show"); // fade out
+            setTimeout(() => {
+                successAlert.style.display = "none";
+            }, 300); // wait for fade to finish
+        }, 3000);
+
     }else {
         const error = await response.text();
         alert(`Error: ${error}`);
     }
 }
+
 
 /**
  * @param {{
@@ -66,6 +81,9 @@ async function addNewMovie() {
  */
 
 function addMovieToTable(movieInfo) {
+    const movieTableVar = document.getElementById("movieBodyTable");
+    if (!movieTableVar) return; // Do nothing if table not present
+
     const tableRow = document.createElement("tr");
     tableRow.id = `movie-id-${movieInfo.id}`;
     tableRow.innerHTML = `
@@ -76,7 +94,7 @@ function addMovieToTable(movieInfo) {
         <td>${movieInfo.budget}</td>
          <td>
               <div class="btn-container">
-                <a th:href="@{'/movieDetails/'+${movieInfo.id}}">
+                <a href="/movieDetails/${movieInfo.id}">
                   <button type="button" class="btn btn-success" data-bs-toggle="tooltip" title="View Details"><i
                           class="bi bi-info-square-fill"></i>
                   </button>
@@ -88,11 +106,14 @@ function addMovieToTable(movieInfo) {
             </td>
     `
     movieTableVar.appendChild(tableRow);
-
-    // const newDeleteButton = tableRow.querySelector('button');
-    // newDeleteButton.addEventListener('click', deleteBoardGame)
 }
-addNewMovie();
+
+const movieForm = document.getElementById("movieForm");
+movieForm.addEventListener("submit", (event) => {
+    event.preventDefault(); // prevent normal form submission
+    addNewMovie();
+});
+
 
 
 //

@@ -26,7 +26,7 @@
         </table>
 
         <ul th:each="movieactors: ${movies_actors}">
-            <li class="list-group-item" data-bs-toggle="modal" data-bs-target="#MovieDetails" th:text="${movies_actors.movie.title}"></li>
+            <li class="list-group-item" data-bs-toggle="modal" data-bs-target="#MovieDetails" th:text="${movieactors.movie.title}"></li>
         </ul>
     </div>
 </div>

@@ -3,10 +3,9 @@
       xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
-  <title>Add Actor</title>
+  <title>Showing Movies</title>
   <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
   <script src="/js/bundle-movie-delete.js" defer></script>
-  <script src="/js/bundle-movie.js" defer></script>
   <script src="/js/bundle-movie-search.js" defer></script>
 </head>
 <body>
@@ -28,8 +27,8 @@
 
       <form id="searchForm">
         <div class="mb-3">
-          <input type="text" class="form-control" id="searchTerm" aria-describedby="searchHelp">
-          <label for="searchTerm" id="searchHelp" class="form-text">Start typing to search. (Searches both the .)</label>
+          <input type="text" class="form-control" id="searchTerm" aria-describedby="searchHelp" placeholder="Type the title of the movie" >
+          <label for="searchTerm" id="searchHelp" class="form-text text-white">Start typing to search</label>
         </div>
       </form>
 
@@ -38,7 +37,7 @@
 <!--        <button class=" btn btn-outline-danger" type="submit">Export Movies</button>-->
 <!--      </form>-->
 
-      <section id="searchResultsSection">
+      <section id="searchResultsSection" style="display: none;">
         <h2 class="mt-5">Movies Found</h2>
         <table class="table">
           <thead>
@@ -55,7 +54,7 @@
 
       <!--Hidden Table-->
 
-      <div id="MovieTable" class="collapse">
+      <div id="MovieTable" class="collapse" style="max-height: 400px; overflow-y: auto; margin-bottom: 3rem;">
         <table class="table table-striped table-hover table-dark ">
           <thead>
           <tr>
@@ -112,7 +111,7 @@
 
         <div class="col-lg-6 col-md-6 col-sm-12 d-flex justify-content-center ">
           <div class="card m-3 bg-black text-white" style="width: 20rem;">
-            <img src="/css/movies.jpg" class="card-img-top" alt="movieLogo">
+            <img src="/images/movies.jpg" class="card-img-top" alt="movieLogo">
             <div class="card-body">
               <h3 class="card-title">Movies</h3>
               <p class="card-text">These are some Movies you can learn more about. Choose from these options below.</p>
@@ -150,7 +149,7 @@
               <input type="text" class="form-control" id="genreSearch" name="genre" >
             </div>
             <div class="mb-3">
-              <strong>PROVIDE WITH ONLY ONE FIELD DONT FILL OUT BOTH</strong>
+              <strong>PROVIDE WITH ONLY ONE FIELD DON'T FILL OUT BOTH</strong>
             </div>
             <button type="submit" class="btn btn-outline-danger">
               <i class="bi bi-search"> </i>

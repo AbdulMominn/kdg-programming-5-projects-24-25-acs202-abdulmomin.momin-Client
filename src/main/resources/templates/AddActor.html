@@ -28,6 +28,7 @@
             <div class="card card-body1 position-relative p-5">
 
                 <form th:object="${actor}"  method="post"  class="ActorForm" novalidate>
+                    <input type="hidden" name="_csrf" th:value="${_csrf.token}" />
 
                     <div th:if="${#fields.hasAnyErrors()}" class="alert alert-danger">
                         <p class="text-black">The Form Contained Errors</p>

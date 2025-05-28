@@ -31,7 +31,7 @@ public class ActorDetailsController {
 
     @GetMapping("/actorDetails/{actorId}")
     public String showActor(@PathVariable int actorId, Model model) {
-        Actor actor = actorService.getActorById(actorId);
+        Actor actor = actorService.getActorWithMovieActors(actorId);
         List<MovieActor> movieActors = actor.getMovieActors();
         model.addAttribute("actorDetails", actor);
         model.addAttribute("movies_actors", movieActors);

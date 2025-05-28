@@ -1,6 +1,4 @@
-import 'bubbly-bg'
-// eslint-disable-next-line no-undef
-bubbly()
+
 
 
 const searchResultsSection = document.getElementById('searchResultsSection')

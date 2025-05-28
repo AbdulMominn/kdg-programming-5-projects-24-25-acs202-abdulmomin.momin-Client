@@ -10,6 +10,8 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import static org.springframework.security.web.util.matcher.AntPathRequestMatcher.antMatcher;
 import static org.springframework.security.web.util.matcher.RegexRequestMatcher.regexMatcher;
@@ -33,11 +35,15 @@ public class SecurityConfig {
                                 ).permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/movies-info").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/movies-info/*").permitAll()
+                                .requestMatchers(HttpMethod.POST, "/api/movies-info").authenticated()
                                 .requestMatchers(HttpMethod.GET, "/api/actors-info").permitAll()
                                 .anyRequest().authenticated())
 
                 .formLogin(login -> login.loginPage("/login").permitAll()
                         .defaultSuccessUrl("/movies", true))
+                .csrf(csrf -> csrf.ignoringRequestMatchers(
+                        antMatcher(HttpMethod.POST, "/api/movies-info")
+                ))
                 .exceptionHandling(handling -> handling.authenticationEntryPoint(
                         (request, response, authException) -> {
                             if (request.getRequestURI().startsWith("/api")) {
@@ -57,5 +63,19 @@ public class SecurityConfig {
     BCryptPasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }
+
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurer() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                registry.addMapping("/api/**")
+                        .allowedOrigins("http://localhost:9000")
+                        .allowedMethods(
+                                HttpMethod.GET.name(), HttpMethod.PATCH.name());
+            }
+        };
+    }
+
 
 }

@@ -1,93 +1,580 @@
-# MovieInfoProject
+# Programming 5 - MovieInfoProject
+
+<!-- Replace "Your Project Name" with the name of your project -->
+## Project Name: MovieInfo
+
+### Course Information
+- **Course Name**: Programming 5
+- **Academic Year**: 2024-2025
+- **Group**: ACS202 
+- **Student Name**: Abdul Momin 
+- **KdG Email Address**: abdulmomin.momin@student.kdg.be 
+- **Student ID**: Your Student ID <!-- Replace with your student ID -->
+
+---
+
+### Domain Entities
+
+1. **Movie**: 
+2. **Actor**: 
+3. **Director**: 
+
+Relationships:
+- **Movie ↔ Director**: ManyToOne -> one director can have many movies, but one movie can have only one director
+- **Movie ↔ Actor**: ManyToMany ->  Many movies can have many actors and many actors can have many movies
+
+---
+
+### Setup Instructions
+#### Prerequisites
+- **Java**: Version 17.0.12 
+- **PostgreSQL**: Configured in Docker Compose
+- **Docker & Docker Compose**: Installed on your machine
+- Build the project using Gradle: **./gradlew build**
+- Start the database using Docker Compose: **docker-compose up -d**
+
+  Access the application at http://localhost:8081/login.
+
+#### Building the Project
+1. Clone the repository:
+   ```bash
+   https://gitlab.com/AbdulMominn/movieinfoproject.git
+   or
+   git@gitlab.com:AbdulMominn/movieinfoproject.git
+
+## Week 2 - REST Endpoints and HTTP Requests
+
+### Implemented Endpoints
+
+<!-- List and describe your endpoints -->
+- `GET /api/movie-info/{id}` – Retrieves a single Movie by ID
+- `GET /api/movie-info` – Retrieves a list of all movies
+- `DELETE /api/movie-info/{id}` – Deletes a specific movie by ID
+- `GET /api/actors-info/search?search=c` Fetches all the actors starting from the letter c 
+- `POST /api/movies-info` Adds a movie
+- `GET /api/actors-info` shows all the actors
+- `GET /api/actors-info/2001` shows a specific actor by ID
+---
+
+### AJAX Integration
+
+<!-- Describe how your frontend calls the API using JavaScript -->
+The following actions are triggered using the JavaScript Fetch API without refreshing the page:
+
+- Fetching all movies and displaying them in a table.
+- Add movies and displaying them in a table
+- Deleting a movie when the user clicks the delete button next to a record.
+- Searching/filtering movies and actors using a search bar.
+- Updating Movies 
+
+JavaScript files used:  
+`/main/js/movie-delete.js`
+`/main/js/movie.js`
+`/main/js/movie-search.js`
+`/main/js/updateMovie.js`
+`/main/js/actor-search.js`
+
+Example:
+```js
+async function deleteMovie(event) {
+
+    const tableRow = event.target.closest('tr') // button > div > td > tr
+    const movieId = parseInt(tableRow.id.substring(
+        tableRow.id.lastIndexOf('-') + 1)) // name is saved as movie-id-{movieID}|checks the position of last hyphen then add 1 so that after hyphen all the numbers are read
+    // DELETE http://localhost:8080/api/movie-info/1
+    console.log('tableRow id:', tableRow.id, 'parsed movieId:', movieId);
+    const response = await fetch(`/api/movies-info/${movieId}`,
+        {
+            method: "DELETE",
+            headers: {[header]: token}
+        })
+    if (response.status === 204) {
+        animate(
+            tableRow,
+            {
+                opacity: 0.0,
+                ease: 'linear',
+                duration: 600,
+                onComplete: function() {
+                    tableRow.parentNode.removeChild(tableRow)
+                }
+            }
+        )
+    }
+}
+```
+-------------------------------------------------
+```
+GET http://localhost:8081/api/movies-info/2004
+HTTP/1.1 200 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Type: application/json
+Transfer-Encoding: chunked
+Date: Thu, 29 May 2025 16:36:42 GMT
+
+{
+  "movieId": 2004,
+  "duration": 155,
+  "budget": 1.65E8,
+  "title": "Dune",
+  "releaseDate": "2021-10-22",
+  "genre": "HORROR",
+  "director": {
+    "id": 2003,
+    "name": "Denis Villeneuve",
+    "birthDate": "1975-06-18",
+    "numberOfAwards": 6
+  },
+  "maintainer_id": 1
+}
+
+GET http://localhost:8081/api/movies-info/200
+HTTP/1.1 404 
+Vary: Origin
+Vary: Access-Control-Request-Method
+Vary: Access-Control-Request-Headers
+X-Content-Type-Options: nosniff
+X-XSS-Protection: 0
+Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+Pragma: no-cache
+Expires: 0
+X-Frame-Options: DENY
+Content-Length: 0
+Date: Thu, 29 May 2025 16:37:41 GMT
+
+<Response body is empty>
+
+Response code: 404; Time: 24ms (24 ms); Content length: 0 bytes (0 B)
+```
+---
+
+## Week 3 - POST and PATCH Endpoints, Validation, and MapStruct
+
+### Implemented REST Endpoints
+
+<!-- Update this list based on your actual endpoints -->
+- `GET /api/movie-info` – Retrieve all movies
+- `POST /api/movie-info` – Add a new movie
+- `PATCH /api/movie-info/{id}` – Update a movie
+- `DELETE /api/movie-info/{id}` – Delete a movie
+
+All endpoints follow REST conventions with proper verbs, paths, and status codes.
+
+
+### MapStruct Integration
+
+<!-- Explain your use of MapStruct -->
+- Used `MapStruct` for converting between `Actor/Movie` and `ActorDto/MovieDto`
+- Mapper file location: `src/main/java/.../controllers/api/dtos/ActorInfoMapper` & `src/main/java/.../controllers/api/dtos/MovieInfoMapper`
+
+---
 
 
 
-## Getting started
+## Week 4 – Spring Security & Authentication
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+### Seeded Users
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+<!-- Replace these with the actual users you've added in your seeding logic -->
+The following users are seeded into the database:
 
-## Add your files
+| Username (Email)  | Password | Role  |
+|-------------------|----------|-------|
+| user@example.com  | 123      | USER  |
+| user2@example.com | 123      | USER  |
+| user3@example.com | 123      | USER  |
+| admin@admin.com   | 123      | ADMIN |
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+
+> These are dummy passwords. Passwords are securely hashed in the database using BCrypt.
+
+---
+
+### Authentication & Authorization
+
+#### ✅ Custom Login
+- A custom login form is available at:
+
+  [Login Page](http://localhost:8081/login)
+
+  [Signup Page](http://localhost:8081/signup)
+#### ✅ Public Page (Accessible Without Login)
+- Example:  
+  [ShowMovies](http://localhost:8081/movies) 
+
+  [ShowActors](http://localhost:8081/actors)
+
+   These pages is accessible to all users, even when not logged in.
+
+#### ✅ Protected Page (Requires Login)
+- Example:  
+  [MoviesDetails Page](http://localhost:8081/SearchMovie)
+
+  [ActorDetails Page](http://localhost:8081/SearchActor)
+
+  [Add Movies Page](http://localhost:8081/movie/new)
+
+  [Add Actors Page](http://localhost:8081/actor/new)
+
+  Only authenticated users can access these pages.
+
+
+### Implementation Details
+
+- **User Entity**: `User.java`  
+  Persisted to the database with fields like email, password, roles, etc.
+
+- **Password Hashing**:  
+  Passwords are stored using **BCrypt** via Spring Security.
+
+- **CSRF Protection**:  
+  Temporarily disabled for development and ease of testing AJAX requests.
+  Enabled for production now.
+
+- **Security Configuration File**:  
+  `SecurityConfig.java` – defines login paths, access rules, and security filters.
+
+---
+### UI Behavior (Dynamic Content)
+
+- If logged in:
+    - The user can see their email on every page
+    - Extra book details or admin-only actions are visible
+
+- If not logged in:
+    - Certain fields/actions are hidden (e.g., price, delete button)
+    - Attempts to visit protected pages redirect to the login page
+
+> Note: UI visibility changes (like navbar links) are not counted as core security; actual server-side checks are implemented.
+
+---
+
+### Notes
+
+- The REST API remains fully functional and accessible based on roles (e.g., POST/DELETE require authentication).
+- AJAX calls respect the logged-in user's context — for example, unauthenticated users cannot delete books via JavaScript.
+
+---
+
+## Week 5 – Complex Authorization with Roles & Ownership
+
+
+### Roles & Permissions Overview
+
+<!-- Update these permissions based on your logic -->
+| Action                | Guest | USER       | ADMIN       |
+|-----------------------|-------|------------|-------------|
+| View public pages     | ✅     | ✅          | ✅          |
+| Register / Login      | ✅     | ✅          | ✅          |
+| Create new movie      | ❌     | ✅ (owner)  | ✅          |
+| Edit own movie        | ❌     | ✅          | ✅          |
+| Edit others’ movies   | ❌     | ❌          | ✅          |
+| Delete own movies     | ❌     | ✅          | ✅          |
+| Delete others’ movies | ❌     | ❌          | ✅          |
+ search movies      | ✅     | ✅          | ✅          |
+
+---
+
+### Restricted Content for Unauthenticated Users
+
+
+- The **Movie and Actor** page displays basic movies titles for anonymous users, but detailed info (e.g., director info, budget updates) is only shown to logged-in users.
+- Link to the restricted page:  
+  [Details with ID 2000](http://localhost:8081/movieDetails/2000)
+
+---
+
+### Ownership Logic & Authorization Example
+
+- Authenticated users (Maintainers) see **edit/delete** buttons for **their own movies**.
+- Admin users see these buttons for **all movies**.
+- Anonymous users see **no modification options** and cannot trigger API endpoints.
+
+Example page where this logic is visible:  
+[Movies Management Page](http://localhost:8081/movies)
+
+---
+
+### CSRF Protection
+
+- **CSRF protection is enabled** across all forms and endpoints.
+- AJAX requests use a CSRF token provided by Spring via a meta tag:
+```html
+<meta name="_csrf" content="${_csrf.token}">
+<meta name="_csrf_header" content="${_csrf.headerName}">
+```
+---
+
+## Week 6 – Testing, Spring Profiles & Seeding Strategies
+
+---
+
+### Spring Profiles
+
+<!-- Replace with your actual profile names -->
+We have implemented the following Spring profiles:
+
+- **`application.properties`**: used during regular development with seeded sample data
+- **`application-test.properties`**: used during automated test execution to avoid interference with prod data
+
+Configuration files:
+- `application.properties`
+- `application-test.properties`
+
+The test profile disables application-level seeding and points to another db for clean, isolated test runs.
+
+---
+
+### Running Tests from the Command Line
+
+```bash
+# Run tests using Maven
+./mvnw test -Dspring.profiles.active=test
+
+# Or if you're using Gradle
+./gradlew test -Dspring.profiles.active=test
 
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/AbdulMominn/movieinfoproject.git
-git branch -M main
-git push -uf origin main
+---
+
+## Week 8 – Presentation Layer Integration Tests & Authorization Testing
+
+---
+
+### Updated Command-Line Test Execution
+
+To run **all tests**, including REST API, MVC, and role-based tests, using the correct Spring profile:
+
+```bash
+# Gradle (recommended)
+./gradlew test -Dspring.profiles.active=test
+
+# Maven (if applicable)
+./mvnw test -Dspring.profiles.active=test
 ```
 
-## Integrate with your tools
+- [MovieInfoControllerTest.java](src/test/java/be/kdg/programming5/movieinfoproject/controllers/api/MovieInfoControllerTest.java) API & Roles
+- [MovieServiceTest.java](src/test/java/be/kdg/programming5/movieinfoproject/services/MovieServiceTest.java)
+- [ActorControllerTest.java](src/test/java/be/kdg/programming5/movieinfoproject/controllers/mvc/ActorControllerTest.java) MVC
 
-- [ ] [Set up project integrations](https://gitlab.com/AbdulMominn/movieinfoproject/-/settings/integrations)
+---
 
-## Collaborate with your team
+## Week 10 – Unit Testing with Mocking & Continuous Integration
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+---
 
-## Test and Deploy
+### ✅ Test Execution – Updated Instructions
 
-Use the built-in continuous integration in GitLab.
+Run all tests with a single command:
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+```bash
+# Gradle (preferred)
+./gradlew test -Dspring.profiles.active=test
 
-***
+# Maven (if used)
+./mvnw test -Dspring.profiles.active=test
+```
 
-# Editing this README
+[MovieInfoControllerUnitTest.java](src/test/java/be/kdg/programming5/movieinfoproject/controllers/api/MovieInfoControllerUnitTest.java)
+[MovieServiceUnitTest.java](src/test/java/be/kdg/programming5/movieinfoproject/services/MovieServiceUnitTest.java)
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+✅ GitLab CI Test Report
+https://gitlab.com/AbdulMominn/movieinfoproject/-/pipelines/1843020547
 
-## Suggestions for a good README
+---
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Week 11 – Separate Client Project 
 
-## Name
-Choose a self-explaining name for your project.
+---
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+### ✅ Project Setup (Client)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+- **Project Type**: Standalone client-side project
+- **Tools & Tech Used**:
+  - `npm`
+  - `webpack`
+  - `ESLint`
+  - `dprint`
+  - `Sass` (SCSS)
+  - `Bootstrap` (customized)
+  - `JavaScript (no frameworks)`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+> ⚠️ Note: This client project is separate from your Spring Boot backend.
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+---
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+### ✅ SCSS Features Used
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- ✅ Nesting
+- ✅ Variables (e.g., `$primary-color`)
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+---
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+### ✅ Bootstrap Customization
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+- Bootstrap was installed using npm and loaded in `style.scss`.
+- Customized theme colors using SCSS overrides (e.g., `$primary`, `$secondary`).
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+---
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+### ✅ Scripts & Commands
+📦 Install Dependencies
+```bash
+npm init //generates package.json
+npm install
+or 
+npm i
+```
+🚀 Execute Script
+```bash
+npm run build
+```
+🧹 Format & Lint
+```bash
 
-## License
-For open source projects, say how it is licensed.
+npm install -D dprint
+npx dprint init
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+npm init @eslint/config@latest
+```
+🔧 Build for Production
+```bash
+
+npm run build
+```
+## File Structure
+```
+├───main
+│   ├───java
+│   │   └───be
+│   │       └───kdg
+│   │           └───programming5
+│   │               └───movieinfoproject
+│   │                   ├───controllers
+│   │                   │   ├───api
+│   │                   │   │   └───dtos
+│   │                   │   ├───converter
+│   │                   │   └───mvc
+│   │                   │       └───viewmodel
+│   │                   ├───domain
+│   │                   ├───repositories
+│   │                   ├───security
+│   │                   └───services
+│   ├───js
+│   │   └───util
+│   ├───resources
+│   │   ├───sql
+│   │   ├───static
+│   │   │   ├───css
+│   │   │   ├───images
+│   │   │   └───js
+│   │   └───templates
+│   │       └───fragments
+│   └───scss
+└───test
+├───java
+│   └───be
+│       └───kdg
+│           └───programming5
+│               └───movieinfoproject
+│                   ├───controllers
+│                   │   ├───api
+│                   │   └───mvc
+│                   ├───repositories
+│                   └───services
+└───resources
+```
+
+# 📦 Programming 5 – Week 12 (Embedded Frontend Setup)
+
+## 📁 Project Setup
+
+This is an **embedded frontend** project using **npm** and **webpack**. The frontend is part of the Spring Boot backend repository and located under the `/frontend` folder.
+
+All JavaScript code follows **ES modules** structure, and styling is written in **SCSS** with customized **Bootstrap**.
+
+---
+
+## 🚀 Build Instructions
+```bash
+npm run build
+```
+
+### 📦 Install dependencies
+```bash
+cd frontend
+npm install
+```
+
+## 🎨 SCSS Features
+SCSS is used throughout the project. Features implemented:
+
+**Nesting**: Used for header and nav styling
+
+**Variables**: Defined in _variables.scss
+
+Files:
+- [/src/main/scss/style.scss]()
+- [/src/main/scss/_variables.scss]()
+
+### 🎈 Bootstrap Icon
+Icon Added: bi bi-trash3-fill
+Icon Added: bi bi-info-square-fill
+Icon Added: bi bi-search
+
+Location: Search button in find movies, inside table
+
+URL: http://localhost:8081/movies
+
+Source File: [ShowMovies.html](src/main/resources/templates/ShowMovies.html)
+
+### ✅ Client-Side Validation
+Library: joi
+
+Validated Form:Movie addition form
+
+Validation Rules:
+```js
+duration: Joi.number()
+.integer()
+.min(5)
+.max(1000)
+.required()
+.messages({
+'number.base': 'Duration must be a number',
+'number.min': 'Duration should be more than 5',
+'number.max': 'Duration should not exceed 500 minutes',
+'any.required': 'Duration is required'
+})
+```
+URL: http://localhost:8081/movie/new
+
+Source File: [movie.js](src/main/js/movie.js)
+
+### 🧩 JavaScript Dependencies Added
+1. **Joi**
+
+Purpose: Form validation
+
+Source: [movie.js](src/main/js/movie.js)
+
+**Action**: Try submitting form with invalid data; error messages appear
+
+2. **animatejs**
+
+Purpose: animations 
+
+Source: [movie-delete.js](src/main/js/movie-delete.js)
+
+Action: Used to give more style to delete/add something fade in and out 
+
+
+<h1 style="color: #297c21;">COMPLETED</h1>

@@ -5,6 +5,7 @@ import be.kdg.programming5.movieinfoproject.domain.Movie;
 import org.springframework.data.jpa.repository.JpaRepository;
 import be.kdg.programming5.movieinfoproject.domain.Director;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,16 +27,12 @@ public interface MovieRepository extends JpaRepository<Movie, Integer> {
     @Query("SELECT m FROM Movie m JOIN FETCH m.director JOIN FETCH m.maintainer")
     List<Movie> findAllWithDirectorsAndMaintainer();
 
-    List<Movie> findAllByMovieId(int movieId);
 
-    List<Movie> findAllByGenre(Genre genre);
+    @Query("SELECT m FROM Movie m JOIN FETCH m.director WHERE m.genre = :genre")
+    List<Movie> findMovieByGenreWithDirector(@Param("genre") Genre genre);
+    @Query("SELECT m FROM Movie m JOIN FETCH m.director WHERE UPPER(m.title) LIKE CONCAT(UPPER(:title), '%')")
+    List<Movie> findMoviesByTitleWithDirector(String title);
 
-    List<Movie> findMovieByGenre(Genre genre);
-
-    List<Movie> findMoviesByTitle(String title);
-
-    @Query("SELECT m FROM Movie m JOIN fetch  m.director WHERE m.title = :title")
-    Movie findByTitle(String title);
 
     @Query("SELECT m FROM Movie m JOIN FETCH m.director WHERE UPPER(m.title) LIKE  UPPER(CONCAT('%', :title, '%')) ")
     List<Movie> findByTitleContainsIgnoreCase(String title);

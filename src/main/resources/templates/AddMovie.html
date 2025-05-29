@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:https="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org" >
 <head>
   <title>Add Movie</title>
   <thymeleaf th:replace="~{fragments/head :: meta_script_link}"/>
@@ -29,14 +29,11 @@
           Movie has been added successfully!
         </div>
         <form id="movieForm" class="MovieForm" novalidate>
-          <div id="errorContainer" class="alert alert-danger" style="display:none;">
-            <p class="text-black">The Form Contained Errors</p>
-          </div>
-
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="title">Title</label>
             <input type="text" class="form-control" id="title" name="title" required>
-            <p class="valid-feedback">Looks Good</p>
+            <div class="valid-feedback">Looks Good</div>
+            <div class="invalid-feedback">Please Enter Title</div>
           </div>
 
 
@@ -48,47 +45,48 @@
                       th:value="${genre}"
                       th:text="${genre}"></option>
             </select>
+            <div class="invalid-feedback">Please select a genre.</div>
           </div>
 
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="duration">Duration</label>
             <input type="number" class="form-control" id="duration" name="duration" placeholder="Enter Minutes" required>
-            <p class="invalid-feedback">Please Enter Duration in minutes.</p>
+            <div class="invalid-feedback">Please Enter Duration in minutes.</div>
           </div>
 
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="budget">Budget</label>
             <input type="number" class="form-control" id="budget" name="budget" placeholder="Enter amount in Euros" required>
-            <p class="valid-feedback">Looks good!</p>
-            <p class="invalid-feedback">Please Enter a Correct Budget</p>
+            <div class="valid-feedback">Looks good!</div>
+            <div class="invalid-feedback">Please Enter a Correct Budget</div>
           </div>
 
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="releaseDate">Release Date</label>
             <input type="date" class="form-control" id="releaseDate" name="releaseDate" required>
-            <p class="invalid-feedback">Please Select a Date</p>
+            <div class="invalid-feedback">Please Select a Date</div>
           </div>
 
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="directorName">Director's Name</label>
             <input type="text" class="form-control" id="directorName" name="directorName" required>
-            <p class="valid-feedback">Name looks Good!</p>
-            <p class="invalid-feedback">Please Enter the name of the Director</p>
+            <div class="valid-feedback">Name looks Good!</div>
+            <div class="invalid-feedback">Please Enter the name of the Director</div>
           </div>
 
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="directorBirthdate">Director's BirthDate</label>
             <input type="date" class="form-control" id="directorBirthdate" name="directorBirthdate" required>
-            <p class="invalid-feedback">Please Enter Director's Birthdate</p>
+            <div class="invalid-feedback">Please Enter Director's Birthdate</div>
           </div>
 
           <div class="input-group mb-3">
             <label class="input-group-text border border-3 border-primary" for="directorNumberOfAwards">Director's Awards</label>
             <input type="number" class="form-control" id="directorNumberOfAwards" name="directorNumberOfAwards" min="0" placeholder="Awards Won (in numbers)" required>
-            <p class="invalid-feedback">Please Enter Number of Awards (Positive value).</p>
+            <div class="invalid-feedback">Please Enter Number of Awards (Positive value).</div>
           </div>
 
-          <button type="submit" class="btn btn-outline-light">Add Movie</button>
+          <button type="button" class="btn btn-outline-light" id="addMovieBtn">Add Movie</button>
           <button type="button" class="btn btn-secondary" data-bs-toggle="collapse" data-bs-target="#myForm">Close</button>
         </form>
 

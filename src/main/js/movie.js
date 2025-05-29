@@ -1,4 +1,5 @@
 import {header, token} from "./util/csrf.js";
+import * as Joi from 'joi'
 
 const movieTitleInput = document.getElementById("title");
 const movieGenreInput = document.getElementById("genre");
@@ -8,9 +9,107 @@ const movieReleaseInput = document.getElementById("releaseDate");
 const movieDirectorInputName = document.getElementById("directorName");
 const movieDirectorInputBirth = document.getElementById("directorBirthdate");
 const movieDirectorInputAwards = document.getElementById("directorNumberOfAwards");
+const MovieForm = document.getElementById('movieForm')
+
+const inputMap = new Map();
+inputMap.set('title', movieTitleInput);
+inputMap.set('genre', movieGenreInput);
+inputMap.set('duration', movieDurationInput);
+inputMap.set('budget', movieBudgetInput);
+inputMap.set('releaseDate', movieReleaseInput);
+inputMap.set('name', movieDirectorInputName);
+inputMap.set('birthDate', movieDirectorInputBirth);
+inputMap.set('numberOfAwards', movieDirectorInputAwards);
+
+const movieSchema = Joi.object({
+    title: Joi.string()
+        .required()
+        .messages({
+            'string.empty': 'Enter the Title of the movie',
+            'any.required': 'Enter the Title of the movie'
+        }),
+    genre: Joi.string()
+        .required()
+        .messages({
+            'string.empty': 'Genre is required',
+            'any.required': 'Genre is required'
+        }),
+    duration: Joi.number()
+        .integer()
+        .min(5)
+        .max(1000)
+        .required()
+        .messages({
+            'number.base': 'Duration must be a number',
+            'number.min': 'Duration should be more than 5',
+            'number.max': 'Duration should not exceed 500 minutes',
+            'any.required': 'Duration is required'
+        }),
+    budget: Joi.number()
+        .min(0)
+        .required()
+        .messages({
+            'number.base': 'Budget must be a number',
+            'number.min': 'Budget should be a positive number.',
+            'any.required': 'Budget is required'
+        }),
+    releaseDate: Joi.date()
+        .required()
+        .messages({
+            'date.base': 'Enter a valid date',
+            'any.required': 'Enter the Release date of the movie'
+        }),
+    director: Joi.object({
+        name: Joi.string().required(),
+        birthDate: Joi.date().required(),
+        numberOfAwards: Joi.number().integer().min(0).required()
+    }).required()
+});
 
 
-const movieTableVar = document.getElementById("movieBodyTable");
+async function tryAddingNewMovieValidation() {
+    const movieObject = {
+        title: movieTitleInput.value,
+        genre: movieGenreInput.value,
+        duration: Number(movieDurationInput.value),
+        budget: Number(movieBudgetInput.value),
+        releaseDate: movieReleaseInput.value,
+        director: {
+            name: movieDirectorInputName.value,
+            birthDate: movieDirectorInputBirth.value,
+            numberOfAwards: Number(movieDirectorInputAwards.value)
+        }
+    };
+
+    inputMap.forEach(input => {
+        input.setCustomValidity('')
+        if (input.nextElementSibling) {
+            input.nextElementSibling.innerHTML = ''
+        }
+    })
+
+    MovieForm.classList.add('was-validated')
+
+    const validationResult = movieSchema.validate(movieObject, { abortEarly: false })
+
+    if (validationResult.error) {
+        for (const detail of validationResult.error.details) {
+            const path = detail.path;
+            const key = path.length === 2 ? path[1] : path[0];
+            const inputEl = inputMap.get(key)
+            if (inputEl) {
+                inputEl.setCustomValidity(detail.message)
+                if (inputEl.nextElementSibling) {
+                    inputEl.nextElementSibling.innerHTML = detail.message
+                }
+            }
+        }
+    } else {
+        await addNewMovie()
+        MovieForm.reset()
+        MovieForm.classList.remove('was-validated')
+    }
+}
 
 
 
@@ -108,146 +207,9 @@ function addMovieToTable(movieInfo) {
     movieTableVar.appendChild(tableRow);
 }
 
-const movieForm = document.getElementById("movieForm");
-movieForm.addEventListener("submit", (event) => {
-    event.preventDefault(); // prevent normal form submission
-    addNewMovie();
+const addMovieBtn = document.getElementById("addMovieBtn");
+addMovieBtn.addEventListener("click", (event) => {
+    event.preventDefault();
+    tryAddingNewMovieValidation();
 });
-
-
-
-//
-// document.addEventListener("DOMContentLoaded", function () {
-//
-//     const movieTitleInput = document.getElementById("title");
-//     const movieGenreInput = document.getElementById("genre");
-//     const movieDurationInput = document.getElementById("duration");
-//     const movieBudgetInput = document.getElementById("budget");
-//     const movieReleaseInput = document.getElementById("releaseDate");
-//     const movieDirectorInputName = document.getElementById("directorName");
-//     const movieDirectorInputBirth = document.getElementById("directorBirthdate");
-//     const movieDirectorInputAwards = document.getElementById("directorNumberOfAwards");
-//
-//     const movieTableVar = document.getElementById("movieBodyTable");
-//
-//     // Define the function that sends movie data to the backend
-//     async function addNewMovie() {
-//         console.log("addNewMovie function called"); // Log to check if it's being triggered
-//
-//         // Gather the values from the inputs
-//         const title = movieTitleInput.value;
-//         const genre = movieGenreInput.value;
-//         const duration = movieDurationInput.value;
-//         const budget = movieBudgetInput.value;
-//         const releaseDate = movieReleaseInput.value;
-//         const directorName = movieDirectorInputName.value;
-//         const directorBirthDate = movieDirectorInputBirth.value;
-//         const directorAwards = movieDirectorInputAwards.value;
-//
-//         // Log the captured data
-//         console.log("Title:", title);
-//         console.log("Genre:", genre);
-//         console.log("Duration:", duration);
-//         console.log("Budget:", budget);
-//         console.log("Release Date:", releaseDate);
-//         console.log("Director's Name:", directorName);
-//         console.log("Director's Birth Date:", directorBirthDate);
-//         console.log("Director's Awards:", directorAwards);
-//
-//         // Prepare the data to be sent
-//         const movieData = {
-//             title: title,
-//             genre: genre,
-//             duration: duration,
-//             budget: budget,
-//             releaseDate: releaseDate,
-//             director: {
-//                 name: directorName,
-//                 birthDate: directorBirthDate,
-//                 numberOfAwards: directorAwards
-//             }
-//         };
-//
-//         try {
-//             // Send the data to the server using fetch API
-//             const response = await fetch("/api/movies-info", {
-//                 method: "POST",
-//                 headers: {
-//                     "Content-Type": "application/json"
-//                 },
-//                 body: JSON.stringify(movieData)  // Send the data as JSON
-//             });
-//
-//             // Check if the request was successful
-//             if (response.status === 201) {
-//                 const createdMovie = await response.json();
-//                 console.log("Movie Created:", createdMovie); // Log the created movie
-//
-//                 // Update the movie table with the new movie
-//                 addMovieToTable({
-//                     id: createdMovie.id,
-//                     title: createdMovie.title,
-//                     genre: createdMovie.genre,
-//                     duration: createdMovie.duration,
-//                     releaseDate: createdMovie.releaseDate,
-//                     budget: createdMovie.budget
-//                 });
-//
-//                 // Optionally reset the form after successful submission
-//                 resetForm();
-//             } else {
-//                 const error = await response.text();
-//                 alert(`Error: ${error}`);
-//             }
-//         } catch (error) {
-//             console.error("Error:", error);
-//             alert("An error occurred while adding the movie.");
-//         }
-//     }
-//
-//     // Function to update the movie table
-//     function addMovieToTable(movieInfo) {
-//         const tableRow = document.createElement("tr");
-//         tableRow.id = `movie-id-${movieInfo.id}`;
-//         tableRow.innerHTML = `
-//             <td>${movieInfo.title}</td>
-//             <td>${movieInfo.genre}</td>
-//             <td>${movieInfo.duration}</td>
-//             <td>${movieInfo.releaseDate}</td>
-//             <td>${movieInfo.budget}</td>
-//             <td>
-//                 <div class="btn-container">
-//                     <a href="/movieDetails/${movieInfo.id}">
-//                         <button type="button" class="btn btn-success" data-bs-toggle="tooltip" title="View Details">
-//                             <i class="bi bi-info-square-fill"></i>
-//                         </button>
-//                     </a>
-//                     <button type="button" class="btn btn-danger delete-btn" data-bs-toggle="tooltip" title="Delete Movie">
-//                         <i class="bi bi-trash3-fill"></i>
-//                     </button>
-//                 </div>
-//             </td>
-//         `;
-//         movieTableVar.appendChild(tableRow);
-//     }
-//
-//     // Function to reset the form fields
-//     function resetForm() {
-//         movieTitleInput.value = '';
-//         movieGenreInput.value = '';
-//         movieDurationInput.value = '';
-//         movieBudgetInput.value = '';
-//         movieReleaseInput.value = '';
-//         movieDirectorInputName.value = '';
-//         movieDirectorInputBirth.value = '';
-//         movieDirectorInputAwards.value = '';
-//     }
-//
-//     // Attach event listener to the form submit button
-//     const addMovieButton = document.getElementById("addMovieButton"); // assuming there's a button with this id
-//     if (addMovieButton) {
-//         addMovieButton.addEventListener("click", addNewMovie);
-//     }
-//
-// });   // need to ask the proffsor for the confusion for the add page
 

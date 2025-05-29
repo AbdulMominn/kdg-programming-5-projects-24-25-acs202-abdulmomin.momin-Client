@@ -3,7 +3,6 @@ package be.kdg.programming5.movieinfoproject.services;
 import be.kdg.programming5.movieinfoproject.domain.Director;
 import be.kdg.programming5.movieinfoproject.domain.Genre;
 import be.kdg.programming5.movieinfoproject.domain.Movie;
-import be.kdg.programming5.movieinfoproject.repositories.ActorRepository;
 import be.kdg.programming5.movieinfoproject.repositories.DirectorRepository;
 import be.kdg.programming5.movieinfoproject.repositories.MovieRepository;
 import be.kdg.programming5.movieinfoproject.repositories.UserRepository;
@@ -19,14 +18,12 @@ public class MovieService {
     //ATTRIBUTES
     private final MovieRepository movieRepository;
     private final DirectorRepository directorRepository;
-    private final  ActorRepository actorRepository;
     private final UserRepository userRepository;
 
 
     //CONSTRUCTOR
 
-    public MovieService(ActorRepository actorRepository, MovieRepository movieRepository, DirectorRepository directorRepository, UserRepository userRepository) {
-        this.actorRepository = actorRepository;
+    public MovieService(MovieRepository movieRepository, DirectorRepository directorRepository, UserRepository userRepository) {
         this.movieRepository = movieRepository;
         this.directorRepository = directorRepository;
         this.userRepository = userRepository;
@@ -71,15 +68,12 @@ public class MovieService {
         return movieRepository.findByIdWithDirectorAndMaintainer(id);
     }
     public List<Movie> getMoviesByGenre(Genre genre){
-        return movieRepository.findMovieByGenre(genre);
+        return movieRepository.findMovieByGenreWithDirector(genre);
     }
     public List<Movie> getMoviesByTitle(String title){
-        return movieRepository.findMoviesByTitle(title);
+        return movieRepository.findMoviesByTitleWithDirector(title);
     }
-    @Transactional
-    public Movie getMovieByTitle(String title){
-        return movieRepository.findByTitle(title);
-    }
+
     public boolean changeMovieInfo(int id, double budget, LocalDate releaseDate, int numberOfAwards){
         var movieInfo = movieRepository.findByIdWithDirectorAndMaintainer(id);
         if (movieInfo == null) {

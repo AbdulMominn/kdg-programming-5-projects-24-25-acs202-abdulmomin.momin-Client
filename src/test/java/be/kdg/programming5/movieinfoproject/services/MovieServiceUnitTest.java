@@ -49,10 +49,9 @@ public class MovieServiceUnitTest {
     void setup() {
         movieRepository = mock(MovieRepository.class);
         directorRepository = mock(DirectorRepository.class);
-        actorRepository = mock(ActorRepository.class);
         userRepository = mock(UserRepository.class);
 
-        movieService = new MovieService(actorRepository, movieRepository, directorRepository, userRepository);
+        movieService = new MovieService(movieRepository, directorRepository, userRepository);
     }
 
     // Test 1: addMovie happy path (director does not exist, user exists)

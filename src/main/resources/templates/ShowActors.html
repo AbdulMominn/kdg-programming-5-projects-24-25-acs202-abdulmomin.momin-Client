@@ -66,6 +66,7 @@
                         <td>
                             <div class="btn-container">
                                 <form action="/deleteActor" method="post">
+                                    <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
                                     <input type="hidden" name="actorid" th:value="${actor.actorId}"/>
                                     <button type="submit" class="btn btn-danger" data-bs-toggle="tooltip" title="Delete Actor">
                                         <i class="bi bi-trash"></i>

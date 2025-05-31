@@ -7,7 +7,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.InsufficientAuthenticationException;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
@@ -25,14 +25,13 @@ public class SecurityConfig {
         return httpSecurity
                 .authorizeHttpRequests(http ->
                         http.requestMatchers("/").permitAll()
-                                .requestMatchers("/css/**", "/webjars/**", "/js/**" , "/signup" ).permitAll()
+                                .requestMatchers("/css/**", "/webjars/**", "/js/**" , "/signup").permitAll()
                                 .requestMatchers(
                                         regexMatcher("/(movies-info|movies-info\\?id=\\d+)"),
-                                        antMatcher("/actor/new"),
                                         antMatcher("/actors"),
-                                        antMatcher("/movie/new"),
                                         antMatcher("/movies")
                                 ).permitAll()
+                                .requestMatchers("/actor/new", "/movie/new").authenticated()
                                 .requestMatchers(HttpMethod.GET, "/api/movies-info").permitAll()
                                 .requestMatchers(HttpMethod.GET, "/api/movies-info/*").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/movies-info").authenticated()

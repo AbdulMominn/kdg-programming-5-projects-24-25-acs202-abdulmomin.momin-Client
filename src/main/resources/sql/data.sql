@@ -6,7 +6,6 @@ INSERT INTO actors (actorid, birthdate, name, nationality) VALUES
                                                                (2004, '1965-12-18', 'Brad Pitt', 'American'),
                                                                (2005, '1990-04-15', 'Emma Watson', 'British'),
                                                                (2006, '1974-11-11', 'Leonardo DiCaprio', 'American'),
-                                                               (2007, '1988-02-22', 'Jenna Ortega', 'American'),
                                                                (2008, '1961-07-03', 'Tom Cruise', 'American'),
                                                                (2009, '1996-02-12', 'Timothée Chalamet', 'American');
 

@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // Fetch all forms to apply Bootstrap validation styles
+
     const forms = document.querySelectorAll('.MovieForm, .ActorForm');
     forms.forEach(form => {
         form.addEventListener('submit', event => {

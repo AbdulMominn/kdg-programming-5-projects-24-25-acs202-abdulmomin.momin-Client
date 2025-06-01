@@ -6,6 +6,7 @@ before_script:
   - export GRADLE_USER_HOME
   - chmod +x ./gradlew
   - chmod +x node_modules/.bin/webpack
+  - npm install
 stages:
   - build
   - test

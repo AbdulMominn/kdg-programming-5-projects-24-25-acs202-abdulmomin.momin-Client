@@ -12,6 +12,7 @@ stages:
 build:
   stage: build
   script:
+    - chmod +x node_modules/.bin/webpack
     - ./gradlew --build-cache assemble  # Compile and package the app
   cache:
     key: "$CI_COMMIT_REF_NAME"

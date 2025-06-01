@@ -1,6 +1,8 @@
 src/main/resources/static/js/
 src/main/resources/static/css/
 
+node_modules/
+
 
 HELP.md
 .gradle

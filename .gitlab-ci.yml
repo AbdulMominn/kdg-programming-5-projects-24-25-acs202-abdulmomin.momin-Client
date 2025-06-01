@@ -12,7 +12,6 @@ stages:
 build:
   stage: build
   script:
-    - cd Client
     - npm install
     - chmod +x node_modules/.bin/webpack
     - ./gradlew --build-cache assemble  # Compile and package the app
@@ -34,7 +33,6 @@ test:
     POSTGRES_PASSWORD: 'Student_1234'
     CI_DB_HOST_PORT: 'postgres:5432'
   script:
-    - cd Client
     - chmod +x ./gradlew
     - ./gradlew check --stacktrace  # Run tests and stracktrace gives detailed error info if any
   artifacts:
